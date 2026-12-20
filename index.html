@@ -329,6 +329,21 @@ footer{background:linear-gradient(var(--blush),#fde8ee);border-top:0;border-radi
 @keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.7;transform:scale(1.1)}}
 .intro{position:relative}
 @media(max-width:700px){.sparkle{display:none}}
+
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;margin:72px var(--pad) 0;padding:28px;background:rgba(253,240,243,.7);border-radius:28px}
+.who .ph{aspect-ratio:4/3;border-radius:20px;overflow:hidden}.who .ph img{width:100%;height:100%;object-fit:cover}
+.who .k{font-family:var(--script);font-weight:700;font-size:26px;color:var(--rose)}
+.who h2{font-size:clamp(22px,2.4vw,30px);color:var(--brown);margin:6px 0 14px}
+.who p{font-size:15px;line-height:1.65;max-width:48ch;margin-bottom:20px}
+@media(max-width:800px){.who{grid-template-columns:1fr;gap:22px;padding:18px}}
+.drop{font-family:var(--script);font-weight:700;font-size:1.7em;color:var(--rose);line-height:1}
+.fam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 34px;text-align:center}
+.fam div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 8px}
+.fam .dot{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;margin:0 auto 8px;font-family:var(--script);font-weight:700;font-size:24px;color:var(--brown)}
+.fam b{display:block;font-weight:500;font-size:14px;color:var(--brown)}
+.fam small{display:block;font-size:12px;color:var(--muted)}
+@media(max-width:520px){.fam{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sh{font-family:var(--script);font-weight:700;font-size:28px;color:var(--brown);margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -339,7 +354,7 @@ footer{background:linear-gradient(var(--blush),#fde8ee);border-top:0;border-radi
     <div class="hl">
       <button class="ic" id="menuOpen" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h16M4 16h16"/></svg></button>
       <button class="ic mob srch" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4 4"/></svg></button>
-      <nav class="hnav" aria-label="Navigation principale"><a href="#boutique">Boutique</a><a href="#sur-mesure">Sur mesure</a><a href="#realisations">Réalisations</a><a href="#atelier">L'atelier</a></nav>
+      <nav class="hnav" aria-label="Navigation principale"><a href="#boutique">Boutique</a><a href="#sur-mesure">Sur mesure</a><a href="#realisations">Réalisations</a><a href="#atelier">Qui sommes-nous</a></nav>
     </div>
     <a class="mark" href="#accueil" aria-label="My Little Brod, accueil"><svg class="bun" aria-hidden="true"><use href="#mlb-bunny"/></svg><span>My Little Brod</span></a>
     <div class="hr">
@@ -375,6 +390,15 @@ footer{background:linear-gradient(var(--blush),#fde8ee);border-top:0;border-radi
   </div>
   <div class="rowhd"><span>Réalisations</span><a href="#realisations">Tout voir</a></div>
   <div class="prods fadein" id="rowGal"></div>
+  <div class="who fadein">
+    <div class="ph"><img data-img="mandalas" alt="Trois mandalas au crochet accrochés au mur"></div>
+    <div>
+      <span class="k">Qui sommes-nous ?</span>
+      <h2>Une histoire de famille, point par point.</h2>
+      <p>My Little Brod, c'est Laurie et les femmes de sa famille : sa maman, sa sœur et sa cousine. Quatre paires de mains, une même passion, et des créations faites à la maison avec tout notre cœur.</p>
+      <a class="btn line" href="#atelier">Découvrir notre histoire</a>
+    </div>
+  </div>
   <div class="marq" aria-hidden="true"><div id="marq"></div></div>
   <p class="tagline">Une sélection de broderies et de créations au crochet, faites à la main, à l'unité, avec une attention particulière aux prénoms, aux souvenirs et aux pièces uniques.</p>
 </section>
@@ -460,12 +484,21 @@ footer{background:linear-gradient(var(--blush),#fde8ee);border-top:0;border-radi
 
 <!-- ATELIER -->
 <section data-view="atelier">
-  <div class="pagehd"><h1>L'atelier</h1></div>
+  <div class="pagehd"><h1>Qui sommes-nous ?</h1><p>Un petit atelier de famille, où l'on brode et l'on crochète à quatre paires de mains.</p></div>
   <div class="at">
     <div class="ph"><img data-img="marguerites-porte" alt="Veste en jean noire avec des marguerites brodées sur la poche"></div>
     <div class="txt">
-      <p>Derrière My Little Brod, il y a Laurie, ses aiguilles, ses fils et beaucoup de patience. Tout est brodé à la main, au tambour, et chaque peluche est crochetée maille par maille. Rien n'est fait à la machine.</p>
-      <p>Une broderie, ce sont des heures de travail : quelques heures pour un prénom fleuri, plusieurs jours pour un dos de veste complet. Les prix reflètent ce temps.</p>
+      <p><span class="drop">Tout</span> a commencé avec Laurie, un tambour, quelques écheveaux de fil et l'envie de broder le prénom d'un enfant sur une petite veste. Un premier point, puis un deuxième… et l'aiguille ne s'est plus arrêtée.</p>
+      <p>Très vite, la passion s'est transmise autour d'elle. Aujourd'hui, Laurie crée avec <b>sa maman</b>, <b>sa sœur</b> et <b>sa cousine</b>. Deux générations de doigts de fée, chacune avec sa patte et ses petits secrets de fabrication, qui partagent les fils, les idées et les fous rires.</p>
+      <p>My Little Brod, c'est cette histoire de famille : des créations faites à la main, à la maison, avec le même soin que si c'était pour nos propres enfants. Chaque pièce passe entre nos mains, est vérifiée, peaufinée, puis emballée avec un petit mot.</p>
+      <div class="fam">
+        <div><span class="dot" style="background:#f8c3cf">L</span><b>Laurie</b><small>La fondatrice</small></div>
+        <div><span class="dot" style="background:#f7d77a">M</span><b>Sa maman</b><small>Le savoir-faire</small></div>
+        <div><span class="dot" style="background:#a8c8a0">S</span><b>Sa sœur</b><small>Les petites mains</small></div>
+        <div><span class="dot" style="background:#c9b6e4">C</span><b>Sa cousine</b><small>Les petites mains</small></div>
+      </div>
+      <h2 class="sh">Le temps derrière chaque pièce</h2>
+      <p>Une broderie, ce sont des heures de travail : quelques heures pour un prénom fleuri, plusieurs jours pour un dos de veste complet. Rien n'est fait à la machine, et les prix reflètent ce temps.</p>
       <div class="hrs" id="hours"></div>
       <p class="quote">« Il est trop chou ! Il va adorer 😍 »<small>Commentaire Instagram sous une veste brodée</small></p>
       <p class="quote">« Très joli 😍 »<small>Commentaire Instagram sous le tableau Livre fleuri</small></p>
@@ -490,7 +523,7 @@ footer{background:linear-gradient(var(--blush),#fde8ee);border-top:0;border-radi
 
 <footer>
   <div class="fg">
-    <div><div class="fmark"><svg class="bun" aria-hidden="true"><use href="#mlb-bunny"/></svg><span>My Little Brod</span></div><a href="#atelier">L'atelier</a><a href="#realisations">Réalisations</a><a href="https://www.instagram.com/my_insta_brod/" rel="noopener">Instagram</a></div>
+    <div><div class="fmark"><svg class="bun" aria-hidden="true"><use href="#mlb-bunny"/></svg><span>My Little Brod</span></div><a href="#atelier">Qui sommes-nous</a><a href="#realisations">Réalisations</a><a href="https://www.instagram.com/my_insta_brod/" rel="noopener">Instagram</a></div>
     <div><h3>Boutique</h3><a href="#boutique" data-go="vetements">Vêtements brodés</a><a href="#boutique" data-go="deco">Déco murale</a><a href="#boutique" data-go="crochet">Crochet</a><a href="#sur-mesure">Sur mesure</a></div>
     <div><h3>Aide</h3><a href="#faq">Questions fréquentes</a><span>Livraison offerte dès CHF 100.–</span><span>Paiement désactivé (maquette)</span></div>
     <div><h3>Newsletter</h3><span>Les nouvelles pièces uniques en avant-première.</span><form class="nl" id="nl"><input id="nlMail" type="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail" autocomplete="email"><button aria-label="S'inscrire">→</button></form></div>
@@ -502,7 +535,7 @@ footer{background:linear-gradient(var(--blush),#fde8ee);border-top:0;border-radi
 <aside class="panel" id="menu" aria-label="Menu" aria-hidden="true">
   <div class="ph2"><span class="mark" style="font-size:24px"><svg class="bun" aria-hidden="true"><use href="#mlb-bunny"/></svg>My Little Brod</span><button class="ic" data-shut aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div class="mlinks">
-    <a href="#accueil">Accueil</a><a href="#boutique" data-go="tout">Boutique</a><a href="#sur-mesure">Sur mesure</a><a href="#realisations">Réalisations</a><a href="#atelier">L'atelier</a><a href="#faq">Questions</a>
+    <a href="#accueil">Accueil</a><a href="#boutique" data-go="tout">Boutique</a><a href="#sur-mesure">Sur mesure</a><a href="#realisations">Réalisations</a><a href="#atelier">Qui sommes-nous</a><a href="#faq">Questions</a>
     <a class="s" href="https://www.instagram.com/my_insta_brod/" rel="noopener">Instagram @my_insta_brod</a>
   </div>
 </aside>
@@ -838,7 +871,7 @@ $$('.fadein').forEach(el => io ? io.observe(el) : el.classList.add('seen'));
 
 /* ---------- routing ---------- */
 const VIEWS = ['accueil', 'boutique', 'sur-mesure', 'realisations', 'atelier', 'faq'];
-const TITLES = { accueil: 'My Little Brod boutique', boutique: 'Boutique · My Little Brod', 'sur-mesure': 'Sur mesure · My Little Brod', realisations: 'Réalisations · My Little Brod', atelier: "L'atelier · My Little Brod", faq: 'Questions · My Little Brod' };
+const TITLES = { accueil: 'My Little Brod boutique', boutique: 'Boutique · My Little Brod', 'sur-mesure': 'Sur mesure · My Little Brod', realisations: 'Réalisations · My Little Brod', atelier: 'Qui sommes-nous · My Little Brod', faq: 'Questions · My Little Brod' };
 let last = null;
 function route() {
   let h = location.hash.slice(1) || 'accueil', v = h;
