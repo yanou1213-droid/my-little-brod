@@ -10,11 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#000000,#f1f0ec);--muted:light-dark(#6b6b6b,#9d9c98);
---soft:light-dark(#f2f1ee,#1b1b1a);--line:light-dark(#dcdbd7,#2f2f2d);--inv:light-dark(#ffffff,#0f0f0f);
---brown:light-dark(#7a5c58,#f0d9cf);--sans:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;--script:"Dancing Script",cursive;--pad:clamp(16px,2.8vw,40px)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#fffaf8;--ink:#4b3532;--muted:#9c8480;--soft:#fbeef0;--line:#f1dcdf;--inv:#ffffff;
+--rose:#e3879c;--rose-d:#c96a80;--blush:#fdf0f3;--cream:#fff6ee;--brown:#7a5c58;--sans:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;--script:"Dancing Script",cursive;--pad:clamp(16px,2.8vw,40px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -274,6 +272,63 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .toast.on{visibility:visible;transform:translate(-50%,0)}
 .fadein{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .fadein.seen{opacity:1;transform:none}
+
+/* ---- douceur : rose poudré, crème, arrondis ---- */
+body{background:
+  radial-gradient(900px 520px at 8% -6%,rgba(248,200,212,.38),transparent 70%),
+  radial-gradient(800px 600px at 100% 30%,rgba(253,226,214,.45),transparent 70%),
+  radial-gradient(900px 700px at 0% 85%,rgba(248,206,218,.30),transparent 70%),
+  var(--bg);background-attachment:fixed}
+.notice{background:var(--blush);color:var(--brown);border-bottom:1px solid var(--line)}
+header{background:rgba(255,250,248,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(241,220,223,.7)}
+.btn{background:var(--rose);border-color:var(--rose);color:#fff;border-radius:999px;font-weight:600;box-shadow:0 6px 18px rgba(227,135,156,.28)}
+.btn:hover{background:var(--rose-d);border-color:var(--rose-d);opacity:1}
+.btn.line{background:rgba(255,255,255,.7);color:var(--rose-d);border-color:var(--rose);box-shadow:none}
+.btn.line:hover{background:var(--rose);color:#fff}
+.opt{border-radius:999px;background:rgba(255,255,255,.7)}
+.opt:hover{border-color:var(--rose)}
+.opt[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--rose)}
+.ic b{background:var(--rose)}
+.qty{border-radius:999px;background:rgba(255,255,255,.7)}
+.hero a,.pc .ph,.duo .ph,.galg .ph,.at .ph,.ba,.gal1,.slides img,.vth button,.it img,.thumbs img{border-radius:18px}
+.hero{gap:14px}
+.hero a::after{border-radius:0 0 18px 18px}
+.pc .ph,.duo .ph,.galg .ph{box-shadow:0 10px 26px rgba(201,106,128,.10)}
+.pc .bdg{background:#fff;color:var(--rose-d);border-radius:999px;padding:3px 9px}
+.prev{border-radius:16px}
+.vth button[aria-current=true]{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
+.dots i.on{background:var(--rose)}
+.marq{border:0;background:var(--blush);border-radius:999px;color:var(--rose-d);padding:13px 0}
+.marq span::after{content:" ✿";color:var(--rose)}
+.intro h1,.pagehd h1{color:var(--brown)}
+.intro h1 em{font-family:var(--script);font-style:normal;color:var(--rose);font-size:1.25em}
+.rowhd span{font-family:var(--script);font-weight:700;font-size:26px;color:var(--brown)}
+.rowhd{align-items:center}
+.result{border:0;background:var(--blush);border-radius:20px}
+.tbar{border-radius:3px;overflow:hidden}
+.hrs i{background:var(--rose);border-radius:2px}
+.scale::before{border-top-color:var(--rose)}
+.scale span::before{border-color:var(--rose)}
+.scale span.on::before{background:var(--rose)}
+.ship{border-radius:2px;overflow:hidden}.ship i{background:var(--rose)}
+.chk input{accent-color:var(--rose)}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--rose)}
+.nl{border-bottom-color:var(--rose)}
+.toast{background:var(--brown);border-radius:999px}
+.okbox{background:var(--blush);border-radius:16px}
+.panel{background:var(--bg)}
+dialog{border-radius:22px}
+.shade{background:rgba(122,92,88,.28)}
+footer{background:linear-gradient(var(--blush),#fde8ee);border-top:0;border-radius:28px 28px 0 0}
+#ck pre{background:var(--blush);border-radius:14px}
+.ba .ln{border-left-color:#fff}
+.tabs button[aria-pressed=true]{color:var(--rose-d);text-decoration-color:var(--rose)}
+.hnav a[aria-current=page]{color:var(--rose-d)}
+.sparkle{position:absolute;pointer-events:none;color:var(--rose);opacity:.55;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.7;transform:scale(1.1)}}
+.intro{position:relative}
+@media(max-width:700px){.sparkle{display:none}}
 </style>
 </head>
 <body>
@@ -303,7 +358,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <a href="#p-montgolfiere"><img data-img="montgolfiere-porte" style="object-position:70% 50%" alt="Fillette de dos portant une combinaison brodée d'une montgolfière fleurie"><span>Montgolfière fleurie</span></a>
   </div>
   <div class="intro fadein">
-    <h1>Broderie et crochet faits main, point par point.</h1>
+    <h1>Broderie et crochet faits main, <em>point par point</em>.</h1><span class="sparkle" style="left:49%;top:30px;font-size:18px">✦</span><span class="sparkle" style="left:55%;top:78px;font-size:11px;animation-delay:1.1s">✦</span><span class="sparkle" style="left:47%;top:96px;font-size:12px;animation-delay:2s">✦</span>
     <p>Un prénom sur une veste d'enfant, un portrait d'après votre photo, un cadre de naissance ou un narval tout doux. Chaque pièce est réalisée à la main, à la commande.</p>
   </div>
   <div class="rowhd"><span>Coups de cœur</span><a href="#boutique" data-go="tout">Tout voir</a></div>
@@ -378,7 +433,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
         <div class="big" id="ePrice">—</div>
         <div class="sub" id="eSub"></div>
         <div class="tbar" id="eBar"></div>
-        <div class="legend"><span><b style="background:var(--muted)"></b>Croquis</span><span><b style="background:var(--ink)"></b>Broderie ou crochet</span><span><b style="background:var(--line)"></b>Finitions et emballage</span></div>
+        <div class="legend"><span><b style="background:#f6c9d3"></b>Croquis</span><span><b style="background:var(--rose)"></b>Broderie ou crochet</span><span><b style="background:var(--line)"></b>Finitions et emballage</span></div>
       </div>
       <h2>Envoyer ma demande</h2>
       <form id="req" novalidate>
@@ -721,7 +776,7 @@ function estimate() {
   const wk = $('#eRush').checked ? 'moins de 2 semaines' : h <= 3 ? '1 à 2 semaines' : h <= 8 ? '2 à 4 semaines' : '4 à 6 semaines';
   $('#ePrice').textContent = lo === hi ? eur(lo) : `CHF ${lo}.– à ${hi}.–`;
   $('#eSub').textContent = `≈ ${Math.round(tot)} h de travail à la main · délai ${wk}`;
-  $('#eBar').innerHTML = [[sketch, 'var(--muted)'], [h, 'var(--ink)'], [fin, 'var(--line)']].map(([v, c]) => `<i style="width:${v / tot * 100}%;background:${c}"></i>`).join('');
+  $('#eBar').innerHTML = [[sketch, '#f6c9d3'], [h, 'var(--rose)'], [fin, '#e9d8d2']].map(([v, c]) => `<i style="width:${v / tot * 100}%;background:${c}"></i>`).join('');
 }
 ['eType', 'eSize', 'ePers', 'eGar', 'eRush'].forEach(id => $('#' + id).addEventListener('input', estimate));
 estimate();
