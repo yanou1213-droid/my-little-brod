@@ -56,9 +56,9 @@ header{position:sticky;top:0;z-index:30;background:var(--bg)}
 .mark{display:flex;align-items:center;gap:8px;font-family:var(--script);font-weight:700;font-size:29px;line-height:1;color:var(--brown);white-space:nowrap}
 .mark .bun{width:44px;height:45px;flex:none;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .mark:hover .bun{transform:rotate(-8deg) scale(1.06)}
-.hnav{display:flex;gap:22px;margin-left:12px;font-size:13px}
+.hnav{display:flex;gap:22px;margin-left:12px;font-size:13px;white-space:nowrap}
 .hnav a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:900px){.hnav{display:none}}
+@media(max-width:1180px){.hnav{display:none}}
 .ic.mob{display:none}
 @media(max-width:700px){.ic.mob{display:grid}.ic.desk{display:none}.hl,.hr{gap:0}}
 @media(max-width:700px){.mark{font-size:24px;gap:6px}.mark .bun{width:36px;height:37px}}
